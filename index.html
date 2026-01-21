@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<title>Phrasal Verb Gyakorlatok</title>
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== ALAP DIZÁJN ===== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f6f8fa;
+    color: #1f2d3d;
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    color: rgb(25,45,62);
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: rgb(25,45,62);
+    border-left: 6px solid rgb(25,45,62);
+    padding-left: 10px;
+    margin-bottom: 20px;
+}
+
+.exercise {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 40px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+ol li {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+input[type="text"] {
+    width: 320px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-family: inherit;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #4da3ff;
+}
+
+button {
+    background-color: rgb(25,45,62);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: #163042;
+}
+
+.correct {
+    color: #2e8b57;
+    font-weight: 500;
+}
+
+.wrong {
+    color: #c0392b;
+    font-weight: 500;
+}
+
+/* ===== DRAG & DROP ===== */
+.drag-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.drag-items, .drop-area {
+    background: #fdfdfd;
+    border-radius: 10px;
+    padding: 15px;
+    width: 260px;
+    min-height: 300px;
+    box-shadow: inset 0 0 0 1px #ddd;
+}
+
+.drag-item {
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    background: #eef3f8;
+    border-radius: 6px;
+    cursor: grab;
+}
+
+.drag-item:hover {
+    background: #dbe9f6;
+}
+
+.drop-slot {
+    padding: 6px 4px;
+    margin-bottom: 8px;
+    border-bottom: 1px dashed #aaa;
+    font-size: 0.95em;
+}
+#leftList li, #rightList li {
+  padding: 8px;
+  margin-bottom: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #fefefe;
+}
+
+#leftList li.selected, #rightList li.selected {
+  background: #cce5ff;
+}
+
+  }
+/* ===== SELECT ===== */
+select {
+    padding: 6px;
+    border-radius: 6px;
+    font-family: inherit;
+}
+#leftList li {
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #fefefe;
+  font-weight: 500;
+}
+
+#rightList li {
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #eef3f8;
+  font-weight: 500;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Phrasal Verb Gyakorlatok</h1>
+
+<!-- PHRASEL VERBS -->
+<div class="exercise">
+<h2>📘 Phrasal Verbs – jelentés & kiejtés</h2>
+
+<div class="phrasal-verbs-container" style="display:flex; gap:40px;">
+  <!-- Bal oszlop -->
+  <table style="width:50%;">
+  <thead>
+  <tr><th>Jelentés</th><th>Phrasal verb</th><th>🔊</th></tr>
+  </thead>
+  <tbody>
+  <tr><td>continue</td><td><strong>soldier on / carry on / go on</strong><div class="example">I admired the way she soldiered on. Let's carry on this discussion at some other time.</div></td><td><button onclick="speak('soldier on')">🔊</button></td></tr>
+  <tr><td>refresh (my memory)</td><td><strong>brush up on</strong><div class="example">She reread her notes to brush up on her memory.</div></td><td><button onclick="speak('brush up on')">🔊</button></td></tr>
+  <tr><td>refuse (an offer)</td><td><strong>turn down</strong></td><td><button onclick="speak('turn down')">🔊</button></td></tr>
+  <tr><td>cancel (a meeting)</td><td><strong>call off</strong><div class="example">The game has been called off because of the weather.</div></td><td><button onclick="speak('call off')">🔊</button></td></tr>
+  <tr><td>reduce (calories)</td><td><strong>cut down on</strong></td><td><button onclick="speak('cut down on')">🔊</button></td></tr>
+  <tr><td>mention (a topic)</td><td><strong>bring up</strong></td><td><button onclick="speak('bring up')">🔊</button></td></tr>
+  <tr><td>exhaust, use completely</td><td><strong>use up</strong></td><td><button onclick="speak('use up')">🔊</button></td></tr>
+  <tr><td>await</td><td><strong>look forward to</strong></td><td><button onclick="speak('look forward to')">🔊</button></td></tr>
+  <tr><td>succeed in reaching</td><td><strong>catch up with</strong></td><td><button onclick="speak('catch up with')">🔊</button></td></tr>
+  <tr><td>arrive, appear</td><td><strong>show up</strong></td><td><button onclick="speak('show up')">🔊</button></td></tr>
+  <tr><td>find, search</td><td><strong>look up</strong></td><td><button onclick="speak('look up')">🔊</button></td></tr>
+  <tr><td>omit, skip</td><td><strong>leave out</strong></td><td><button onclick="speak('leave out')">🔊</button></td></tr>
+  <tr><td>boast, brag</td><td><strong>show off</strong></td><td><button onclick="speak('show off')">🔊</button></td></tr>
+  <tr><td>employ</td><td><strong>take on</strong></td><td><button onclick="speak('take on')">🔊</button></td></tr>
+  <tr><td>solve</td><td><strong>sort out</strong><div class="example">I was thinking but I couldn't sort it out.</div></td><td><button onclick="speak('sort out')">🔊</button></td></tr>
+  <tr><td>confuse</td><td><strong>mix up</strong></td><td><button onclick="speak('mix up')">🔊</button></td></tr>
+  <tr><td>choose</td><td><strong>opt for</strong></td><td><button onclick="speak('opt for')">🔊</button></td></tr>
+  </tbody>
+  </table>
+
+  <!-- Jobb oszlop -->
+  <table style="width:50%;">
+  <thead>
+  <tr><th>Jelentés</th><th>Phrasal verb</th><th>🔊</th></tr>
+  </thead>
+  <tbody>
+  <tr><td>expel</td><td><strong>kick out</strong></td><td><button onclick="speak('kick out')">🔊</button></td></tr>
+  <tr><td>exaggerate</td><td><strong>big up</strong></td><td><button onclick="speak('big up')">🔊</button></td></tr>
+  <tr><td>postpone (a meeting)</td><td><strong>put off</strong></td><td><button onclick="speak('put off')">🔊</button></td></tr>
+  <tr><td>cause (to happen)</td><td><strong>bring about</strong></td><td><button onclick="speak('bring about')">🔊</button></td></tr>
+  <tr><td>avoid (a problem)</td><td><strong>get round</strong></td><td><button onclick="speak('get round')">🔊</button></td></tr>
+  <tr><td>start (a business, project)</td><td><strong>set up</strong></td><td><button onclick="speak('set up')">🔊</button></td></tr>
+  <tr><td>start (a hobby)</td><td><strong>take up</strong></td><td><button onclick="speak('take up')">🔊</button></td></tr>
+  <tr><td>develop (a plan, project)</td><td><strong>take forward</strong></td><td><button onclick="speak('take forward')">🔊</button></td></tr>
+  <tr><td>reduce (costs)</td><td><strong>bring down</strong></td><td><button onclick="speak('bring down')">🔊</button></td></tr>
+  <tr><td>create (an idea / solution)</td><td><strong>come up with</strong></td><td><button onclick="speak('come up with')">🔊</button></td></tr>
+  <tr><td>perform (an activity)</td><td><strong>carry out</strong></td><td><button onclick="speak('carry out')">🔊</button></td></tr>
+  <tr><td>respond (to a challenge)</td><td><strong>take up</strong><div class="example">I asked her to get into a debate with me but she didn't take up.</div></td><td><button onclick="speak('take up')">🔊</button></td></tr>
+  <tr><td>have a good result</td><td><strong>pay off</strong><div class="example">All her hard work paid off in the end.</div></td><td><button onclick="speak('pay off')">🔊</button></td></tr>
+  <tr><td>delay</td><td><strong>hold up</strong></td><td><button onclick="speak('hold up')">🔊</button></td></tr>
+  <tr><td>start a journey / leave</td><td><strong>set off / set out</strong></td><td><button onclick="speak('set off')">🔊</button></td></tr>
+  <tr><td>tolerate, bear</td><td><strong>put up with</strong><div class="example">I just can't put up with it. I can't bear it.</div></td><td><button onclick="speak('put up with')">🔊</button></td></tr>
+  </tbody>
+  </table>
+</div>
+</div>
+
+<!-- 1. FELADAT -->
+<div class="exercise">
+<h2>1. Fordítás (Csak használd a megfelelő phrasal verbet!)</h2>
+<ol>
+<li>Szeretném feleleveníteni az emlékeimet a témával kapcsolatban.<br><input id="t1"> <span id="r1"></span></li>
+<li>Lemondták a holnapi megbeszélést.<br><input id="t2"> <span id="r2"></span></li>
+<li>Visszautasítottam az ajánlatot.<br><input id="t3"> <span id="r3"></span></li>
+<li>Alig várom, hogy újra lássalak.<br><input id="t4"> <span id="r4"></span></li>
+<li>Sikerült utolérnem őket.<br><input id="t5"> <span id="r5"></span></li>
+<li>Ki kellett őt rúgni az óráról.<br><input id="t6"> <span id="r6"></span></li>
+<li>Nem bírom tovább elviselni ezt.<br><input id="t7"> <span id="r7"></span></li>
+<li>Kitaláltak egy új tervet a problémára.<br><input id="t8"> <span id="r8"></span></li>
+<li>A kemény munkája végül meghozta a gyümölcsét.<br><input id="t9"> <span id="r9"></span></li>
+<li>Késleltette őket a forgalom.<br><input id="t10"> <span id="r10"></span></li>
+</ol>
+<button onclick="checkTranslations()">Ellenőrzés</button>
+</div>
+
+<!-- 2. FELADAT: Drag & Drop -->
+<div class="exercise">
+<h2>2. Szókitöltés – Drag & Drop</h2>
+
+<div class="drag-container">
+
+<!-- DRAG ITEMS -->
+<div class="drag-items">
+  <div class="drag-item" draggable="true">call off</div>
+  <div class="drag-item" draggable="true">brush up on</div>
+  <div class="drag-item" draggable="true">sort out</div>
+  <div class="drag-item" draggable="true">come up with</div>
+  <div class="drag-item" draggable="true">carry on</div>
+  <div class="drag-item" draggable="true">bring down</div>
+  <div class="drag-item" draggable="true">put up with</div>
+  <div class="drag-item" draggable="true">hold up</div>
+  <div class="drag-item" draggable="true">bring up</div>
+  <div class="drag-item" draggable="true">turn down</div>
+  <div class="drag-item" draggable="true">catch up with</div>
+  <div class="drag-item" draggable="true">show up</div>
+  <div class="drag-item" draggable="true">take forward</div>
+  <div class="drag-item" draggable="true">leave out</div>
+  <div class="drag-item" draggable="true">take on</div>
+</div>
+
+<!-- DROP AREA -->
+<div class="drop-area">
+
+<div class="drop-slot" data-answer="call off">
+1. We had to <span class="blank">___</span> the meeting.
+</div>
+
+<div class="drop-slot" data-answer="take forward">
+2. Could you <span class="blank">___</span> this idea?
+</div>
+
+<div class="drop-slot" data-answer="turn down">
+3. She <span class="blank">___</span> the offer.
+</div>
+
+<div class="drop-slot" data-answer="brush up on">
+4. I need to <span class="blank">___</span> my French.
+</div>
+
+<div class="drop-slot" data-answer="carry on">
+5. He just <span class="blank">___</span>.
+</div>
+
+<div class="drop-slot" data-answer="bring down">
+6. We must <span class="blank">___</span> costs.
+</div>
+
+<div class="drop-slot" data-answer="put up with">
+7. I can’t <span class="blank">___</span> this anymore.
+</div>
+
+<div class="drop-slot" data-answer="hold up">
+8. The flight was <span class="blank">___</span>.
+</div>
+
+<div class="drop-slot" data-answer="bring up">
+9. Can you <span class="blank">___</span> the topic?
+</div>
+
+<div class="drop-slot" data-answer="catch up with">
+10. She finally <span class="blank">___</span> them.
+</div>
+
+<div class="drop-slot" data-answer="come up with">
+11. We need to <span class="blank">___</span> a solution.
+</div>
+
+<div class="drop-slot" data-answer="show up">
+12. He didn’t <span class="blank">___</span> on time.
+</div>
+
+<div class="drop-slot" data-answer="leave out">
+13. Don’t <span class="blank">___</span> the introduction.
+</div>
+
+<div class="drop-slot" data-answer="take on">
+14. They decided to <span class="blank">___</span> a new intern.
+</div>
+
+<div class="drop-slot" data-answer="sort out">
+15. I couldn’t <span class="blank">___</span> the problem.
+</div>
+
+</div>
+</div>
+
+<button onclick="checkDrag()">Ellenőrzés</button>
+<button onclick="resetDrag()">Újra</button>
+
+</div>
+
+
+<!-- 3. FELADAT: Párosítás -->
+<div class="exercise">
+<h2>3. Párosítás</h2>
+
+<div id="container" style="position: relative; display:flex; gap: 300px;">
+  <!-- Bal oldal -->
+  <ul id="leftList" style="list-style:none; padding:0;">
+    <li data-id="1" style="padding:6px; border:1px solid #ccc; margin-bottom:4px;">1. cancel (a meeting)</li>
+    <li data-id="2" style="padding:6px; border:1px solid #ccc; margin-bottom:4px;">2. refuse (an offer)</li>
+    <li data-id="3" style="padding:6px; border:1px solid #ccc; margin-bottom:4px;">3. reduce (costs)</li>
+    <li data-id="4" style="padding:6px; border:1px solid #ccc; margin-bottom:4px;">4. create (an idea)</li>
+    <li data-id="5" style="padding:6px; border:1px solid #ccc; margin-bottom:4px;">5. postpone (a meeting)</li>
+    <li data-id="6" style="padding:6px; border:1px solid #ccc; margin-bottom:4px;">6. tolerate, bear</li>
+    <li data-id="7" style="padding:6px; border:1px solid #ccc; margin-bottom:4px;">7. develop (a plan)</li>
+    <li data-id="8" style="padding:6px; border:1px solid #ccc; margin-bottom:4px;">8. start (a journey)</li>
+    <li data-id="9" style="padding:6px; border:1px solid #ccc; margin-bottom:4px;">9. boast, brag</li>
+    <li data-id="10" style="padding:6px; border:1px solid #ccc; margin-bottom:4px;">10. find, search</li>
+    <li data-id="11" style="padding:6px; border:1px solid #ccc; margin-bottom:4px;">11. arrive, appear</li>
+    <li data-id="12" style="padding:6px; border:1px solid #ccc; margin-bottom:4px;">12. solve</li>
+  </ul>
+
+  <!-- Jobb oldal -->
+  <ul id="rightList" style="list-style:none; padding:0;">
+    <!-- JS tölti majd véletlenszerűen -->
+  </ul>
+
+  <svg id="svgCanvas" style="position:absolute; top:0; left:0; pointer-events:none;"></svg>
+</div>
+
+<button id="checkBtn">Ellenőrzés</button>
+<button id="resetBtn">Újra</button>
+<div id="result"></div>
+</div>
+
+<!-- 4. FELADAT: Random Phrasal Verb Generator -->
+<div class="exercise">
+<h2>4. Random Phrasal Verb – Generátor</h2>
+
+<p id="pvPrompt">loading...</p>
+
+<input type="text" id="pvAnswer" placeholder="Írd be a phrasal verbet">
+<button onclick="checkPV()">✔ Ellenőrzés</button>
+<button onclick="nextPV()">Következő</button>
+
+<p id="pvResult"></p>
+<p>Hint: <span id="pvHint"></span></p>
+<button onclick="showPVHint()">Hint</button>
+</div>
+</div>
+
+<script>
+/* ===== PHRASELS ===== */
+const phrasalVerbs = [
+  {meaning:"continue", pv:"soldier on"},
+  {meaning:"refresh (my memory)", pv:"brush up on"},
+  {meaning:"refuse (an offer)", pv:"turn down"},
+  {meaning:"cancel (a meeting)", pv:"call off"},
+  {meaning:"reduce (calories)", pv:"cut down on"},
+  {meaning:"mention (a topic)", pv:"bring up"},
+  {meaning:"exhaust, use completely", pv:"use up"},
+  {meaning:"await", pv:"look forward to"},
+  {meaning:"succeed in reaching", pv:"catch up with"},
+  {meaning:"arrive, appear", pv:"show up"},
+  {meaning:"find, search", pv:"look up"},
+  {meaning:"omit, skip", pv:"leave out"},
+  {meaning:"boast, brag", pv:"show off"},
+  {meaning:"employ", pv:"take on"},
+  {meaning:"solve", pv:"sort out"},
+  {meaning:"confuse", pv:"mix up"},
+  {meaning:"choose", pv:"opt for"},
+  {meaning:"expel", pv:"kick out"},
+  {meaning:"exaggerate", pv:"big up"},
+  {meaning:"postpone (a meeting)", pv:"put off"},
+  {meaning:"cause (to happen)", pv:"bring about"},
+  {meaning:"avoid (a problem)", pv:"get round"},
+  {meaning:"start (a business, project)", pv:"set up"},
+  {meaning:"start (a hobby)", pv:"take up"},
+  {meaning:"develop (a plan, project)", pv:"take forward"},
+  {meaning:"reduce (costs)", pv:"bring down"},
+  {meaning:"create (an idea / solution)", pv:"come up with"},
+  {meaning:"perform (an activity)", pv:"carry out"},
+  {meaning:"respond (to a challenge)", pv:"take up"},
+  {meaning:"have a good result", pv:"pay off"},
+  {meaning:"delay", pv:"hold up"},
+  {meaning:"start a journey / leave", pv:"set off"},
+  {meaning:"tolerate, bear", pv:"put up with"}
+];
+
+/* ===== 4. FELADAT: RANDOM PHRASAL VERB GENERATOR ===== */
+
+let currentPV;
+
+function nextPV() {
+    currentPV = phrasalVerbs[Math.floor(Math.random() * phrasalVerbs.length)];
+    document.getElementById("pvPrompt").innerHTML =
+        `Jelentés: <strong>${currentPV.meaning}</strong>`;
+    document.getElementById("pvAnswer").value = "";
+    document.getElementById("pvResult").textContent = "";
+    document.getElementById("pvHint").textContent = "";
+    document.getElementById("pvAnswer").focus();
+}
+
+function checkPV() {
+    const user = document.getElementById("pvAnswer").value.trim().toLowerCase();
+    const correct = currentPV.pv.toLowerCase();
+    const result = document.getElementById("pvResult");
+
+    if (user === correct) {
+        result.innerHTML = "<span style='color:green'>✔ Helyes!</span>";
+        speak(currentPV.pv);
+        setTimeout(nextPV, 1200);
+    } else {
+        result.innerHTML =
+          `<span style='color:red'>✘ Helytelen! Helyes: <strong>${currentPV.pv}</strong></span>`;
+    }
+}
+
+function showPVHint() {
+    document.getElementById("pvHint").textContent =
+        currentPV.pv[0] + "*".repeat(currentPV.pv.length - 1);
+}
+
+
+/* ===== 1. FELADAT: TRANSLATION ===== */
+const translations = [
+    "brush up on","call off","turn down","look forward to","catch up with",
+    "kick out","put up with","come up with","pay off","hold up"
+];
+
+function checkTranslations() {
+    for(let i=1;i<=10;i++){
+        let user = document.getElementById("t"+i).value.trim().toLowerCase();
+        if(user === translations[i-1].toLowerCase()){
+            document.getElementById("r"+i).textContent="✔";
+            document.getElementById("r"+i).className="correct";
+        } else {
+            document.getElementById("r"+i).textContent="✘ " + translations[i-1];
+            document.getElementById("r"+i).className="wrong";
+        }
+    }
+}
+
+/* ===== 2. FELADAT: DRAG & DROP ===== */
+/* ===== DRAG & DROP – MOVE / SWAP KÉPES ===== */
+
+const dragItems = document.querySelectorAll('.drag-item');
+const blanks = document.querySelectorAll('.blank');
+
+let draggedText = "";
+let draggedFromBlank = null;
+
+dragItems.forEach(item => {
+  item.addEventListener('dragstart', () => {
+    draggedText = item.textContent;
+    draggedFromBlank = null;
+  });
+});
+
+blanks.forEach(blank => {
+
+  blank.setAttribute("draggable", true);
+
+  blank.addEventListener('dragstart', e => {
+    if (blank.textContent !== "___") {
+      draggedText = blank.textContent;
+      draggedFromBlank = blank;
+    } else {
+      e.preventDefault();
+    }
+  });
+
+  blank.addEventListener('dragover', e => e.preventDefault());
+
+  blank.addEventListener('drop', e => {
+    e.preventDefault();
+    if (!draggedText) return;
+
+    if (blank !== draggedFromBlank) {
+      const temp = blank.textContent;
+
+      blank.textContent = draggedText;
+      blank.dataset.value = draggedText;
+
+      if (draggedFromBlank) {
+        if (temp === "___") {
+          draggedFromBlank.textContent = "___";
+          draggedFromBlank.dataset.value = "";
+        } else {
+          draggedFromBlank.textContent = temp;
+          draggedFromBlank.dataset.value = temp;
+        }
+      }
+    }
+
+    blank.style.color = "#1f2d3d";
+    if (draggedFromBlank) draggedFromBlank.style.color = "#1f2d3d";
+
+    draggedText = "";
+    draggedFromBlank = null;
+  });
+});
+
+
+function checkDrag() {
+  blanks.forEach(blank => {
+    const correct =
+      blank.closest('.drop-slot').dataset.answer;
+
+    if (blank.dataset.value === correct) {
+      blank.style.color = "green";
+    } else {
+      blank.style.color = "red";
+    }
+  });
+}
+
+function resetDrag() {
+  blanks.forEach(blank => {
+    blank.textContent = "___";
+    blank.dataset.value = "";
+    blank.style.color = "#1f2d3d";
+  });
+}
+function checkDrag() {
+    blanks.forEach(blank => {
+        const correct = blank.closest('.drop-slot').dataset.answer;
+
+        if (blank.textContent === correct) {
+            blank.style.color = "green";
+        } else {
+            blank.style.color = "red";
+        }
+    });
+}
+
+
+/* ===== 3. FELADAT: SELECT MATCH ===== */
+(() => {
+  const pairs = [
+    {id: "1", text: "d) call off"},
+    {id: "2", text: "a) turn down"},
+    {id: "3", text: "b) bring down"},
+    {id: "4", text: "e) come up with"},
+    {id: "5", text: "l) put off"},
+    {id: "6", text: "j) put up with"},
+    {id: "7", text: "k) take forward"},
+    {id: "8", text: "c) set off"},
+    {id: "9", text: "i) show off"},
+    {id: "10", text: "h) look up"},
+    {id: "11", text: "g) show up"},
+    {id: "12", text: "f) sort out"},
+  ];
+
+  const leftList = document.getElementById("leftList");
+  const rightList = document.getElementById("rightList");
+  const svg = document.getElementById("svgCanvas");
+  const container = document.getElementById("container");
+  const resultDiv = document.getElementById("result");
+  const checkBtn = document.getElementById("checkBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  // Shuffle array
+  function shuffle(array) {
+    for(let i=array.length-1; i>0; i--) {
+      const j = Math.floor(Math.random()*(i+1));
+      [array[i],array[j]] = [array[j],array[i]];
+    }
+    return array;
+  }
+
+  // Kirakja jobbra random sorrendben a párosító szavakat
+  function renderRightList() {
+    rightList.innerHTML = "";
+    const shuffled = shuffle(pairs.slice());
+    shuffled.forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = item.text;
+      li.dataset.id = item.id;
+      rightList.appendChild(li);
+    });
+  }
+
+  // Választott elemek
+  let selectedLeft = null;
+  let selectedRight = null;
+  let lines = [];  // tároljuk a párokat: {leftId, rightId, line}
+
+  // Egy elem közepének koordinátája a containerhez képest
+  function getCenter(el) {
+    const rect = el.getBoundingClientRect();
+    const cRect = container.getBoundingClientRect();
+    return {
+      x: rect.left + rect.width/2 - cRect.left,
+      y: rect.top + rect.height/2 - cRect.top
+    };
+  }
+
+function drawLine(leftEl, rightEl) {
+  const leftRect = leftEl.getBoundingClientRect();
+  const rightRect = rightEl.getBoundingClientRect();
+  const containerRect = container.getBoundingClientRect();
+
+  // Bal doboz jobb széléről indul, középen
+  const x1 = leftRect.right - containerRect.left;
+  const y1 = leftRect.top + leftRect.height / 2 - containerRect.top;
+
+  // Jobb doboz bal szélére érkezik, középen
+  const x2 = rightRect.left - containerRect.left;
+  const y2 = rightRect.top + rightRect.height / 2 - containerRect.top;
+
+  const line = document.createElementNS("http://www.w3.org/2000/svg","line");
+  line.setAttribute("x1", x1);
+  line.setAttribute("y1", y1);
+  line.setAttribute("x2", x2);
+  line.setAttribute("y2", y2);
+  line.setAttribute("stroke", "#007bff"); // kék vonal
+  line.setAttribute("stroke-width", "3");
+  svg.appendChild(line);
+  return line;
+}
+
+
+  // Frissíti az SVG méretét a container méretéhez
+  function resizeSvg() {
+    const rect = container.getBoundingClientRect();
+    svg.setAttribute("width", rect.width);
+    svg.setAttribute("height", rect.height);
+    svg.style.top = "0";
+    svg.style.left = "0";
+  }
+
+  // Töröl egy adott párosítást (vonalat + adatot)
+  function removePairByLeftId(leftId) {
+    const idx = lines.findIndex(l => l.leftId === leftId);
+    if (idx !== -1) {
+      svg.removeChild(lines[idx].line);
+      lines.splice(idx,1);
+    }
+  }
+
+  // Töröl egy adott párosítást (vonalat + adatot) rightId alapján
+  function removePairByRightId(rightId) {
+    const idx = lines.findIndex(l => l.rightId === rightId);
+    if (idx !== -1) {
+      svg.removeChild(lines[idx].line);
+      lines.splice(idx,1);
+    }
+  }
+
+  // Kattintás bal oldali elemre
+  leftList.addEventListener("click", e => {
+    if(e.target.tagName !== "LI") return;
+    if(selectedLeft) selectedLeft.classList.remove("selected");
+    selectedLeft = e.target;
+    selectedLeft.classList.add("selected");
+  });
+
+  // Kattintás jobb oldali elemre
+  rightList.addEventListener("click", e => {
+    if(e.target.tagName !== "LI") return;
+    if(!selectedLeft) {
+      alert("Először válassz ki egy magyar jelentést!");
+      return;
+    }
+    selectedRight = e.target;
+
+    // Ellenőrizzük, hogy már nem kapcsolódik-e valami máshoz
+    removePairByLeftId(selectedLeft.dataset.id);
+    removePairByRightId(selectedRight.dataset.id);
+
+    // Hozzáadjuk az új párosítást
+    const line = drawLine(selectedLeft, selectedRight);
+    lines.push({
+      leftId: selectedLeft.dataset.id,
+      rightId: selectedRight.dataset.id,
+      line: line
+    });
+
+    // Visszaállítjuk a kijelölést
+    selectedLeft.classList.remove("selected");
+    selectedLeft = null;
+    selectedRight = null;
+    resultDiv.textContent = "";
+  });
+
+  // Ellenőrzés
+  checkBtn.addEventListener("click", () => {
+    if(lines.length !== pairs.length) {
+      resultDiv.textContent = "Minden párt ki kell választani!";
+      resultDiv.style.color = "red";
+      return;
+    }
+    let correctCount = 0;
+    lines.forEach(l => {
+      if(l.leftId === l.rightId) {
+        correctCount++;
+      }
+    });
+    if(correctCount === pairs.length) {
+      resultDiv.textContent = "Gratulálok! Minden helyes!";
+      resultDiv.style.color = "green";
+    } else {
+      resultDiv.textContent = `Hibás párok: ${pairs.length - correctCount}`;
+      resultDiv.style.color = "red";
+    }
+  });
+
+  // Reset
+  resetBtn.addEventListener("click", () => {
+    lines.forEach(l => svg.removeChild(l.line));
+    lines = [];
+    resultDiv.textContent = "";
+    if(selectedLeft) {
+      selectedLeft.classList.remove("selected");
+      selectedLeft = null;
+    }
+  });
+
+  // Inicializálás
+  renderRightList();
+  resizeSvg();
+  window.addEventListener("resize", () => {
+    resizeSvg();
+    // újrarajzoljuk a vonalakat
+    lines.forEach(l => {
+      svg.removeChild(l.line);
+      const leftEl = leftList.querySelector(`li[data-id="${l.leftId}"]`);
+      const rightEl = rightList.querySelector(`li[data-id="${l.rightId}"]`);
+      l.line = drawLine(leftEl, rightEl);
+    });
+  });
+})();
+
+window.addEventListener("load", () => {
+    requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, left: 0 });
+    });
+nextPV();
+});
+function speak(text) {
+    if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        window.speechSynthesis.speak(utterance);
+    } else {
+        alert("A böngésződ nem támogatja a hangos kiejtést.");
+    }
+}
+
+</script>
+</body>
+</html>
